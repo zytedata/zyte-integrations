@@ -10,6 +10,7 @@ Client-side integrations that connect third-party tools and agent hosts to Zyte,
 | `docker/` | Source of the Docker MCP catalog entry (published by PR to docker/mcp-registry) |
 | `plugins/` | Packaged agent-host plugins (planned) |
 | `examples/` | Workflow examples and reference agent templates (planned) |
+| `docs/` | Knowledge base: architecture, rules, practices, integration state, audit findings, decisions. An Open Knowledge Format v0.3 bundle; start at `docs/index.md` |
 | `tools/snapshot.json` | Tool names in the hosted MCP's default toolsets, read from the gateway and tool repos |
 | `scripts/` | The merge gate and the snapshot updater |
 
@@ -30,7 +31,7 @@ Out of scope: the MCP gateway (zytedata/mcp-gateway) and tool providers (zytedat
 
 Two checks must pass before anything lands on `main`, enforced by the repo ruleset `require-checks-repo`, with no human approval and no bypass:
 
-- `integrations`: runs `scripts/check_integrations.py` (rules 1, 3, 4 and 6, and that every JSON and TOML file parses) and its self-tests in `tests/`, which prove each rule fails when broken.
+- `integrations`: runs `scripts/check_integrations.py` (rules 1, 3, 4 and 6, and that every JSON and TOML file parses), its self-tests in `tests/`, which prove each rule fails when broken, and the OKF validator in strict mode on `docs/`.
 - `detect-secrets`: the same scanner, version and baseline as `.pre-commit-config.yaml`, run in `checks.yml`. The central `secrets / detect-secrets` workflow described below cannot run in this repo: it calls a reusable workflow in the private zytedata/governance repo, and GitHub does not let a public repo call a private repo's workflow.
 
 Run the integration checks locally with `python3 -m unittest discover tests && python3 scripts/check_integrations.py`.

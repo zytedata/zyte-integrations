@@ -27,6 +27,17 @@ jobs:
         run: python3 -m unittest discover -v tests
       - name: Check integrations
         run: python3 scripts/check_integrations.py
+      # docs/ is an Open Knowledge Format v0.3 bundle. The reference validator is
+      # pinned by commit and checked by SHA-256 before it runs.
+      - name: Validate docs (OKF)
+        env:
+          OKF_COMMIT: c4df7bab129884a19673c7098dd8a5c55bf06c86  # pragma: allowlist secret -- commit id, not a credential
+          OKF_SHA256: 7f92df7d6a2118a5b7e5c388aa97de48f6ad31b942abc9e2fc7d344830661f49  # pragma: allowlist secret -- file digest, not a credential
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/okf_validate.py" "https://raw.githubusercontent.com/open-knowledge-format/open-knowledge-format/$OKF_COMMIT/skills/okf-generate/scripts/validate.py"
+          echo "$OKF_SHA256  $RUNNER_TEMP/okf_validate.py" | sha256sum -c -
+          python3 -m venv "$RUNNER_TEMP/okf" && "$RUNNER_TEMP/okf/bin/pip" install -q pyyaml==6.0.2
+          "$RUNNER_TEMP/okf/bin/python" "$RUNNER_TEMP/okf_validate.py" docs --strict
 
   # Same scanner, version and baseline as .pre-commit-config.yaml. The central
   # secrets workflow cannot run here: it lives in the private zytedata/governance
