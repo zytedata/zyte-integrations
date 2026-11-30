@@ -18,4 +18,4 @@ Append [`AGENTS.md`](AGENTS.md) to the project's `AGENTS.md`. It tells Codex whi
 
 ## Checked against
 
-codex-cli 0.167.0 read the config and reported the server as needing sign-in, 2026-11-30. Sign-in not completed.
+codex-cli 0.167.0, 2026-11-30: codex mcp login signed in through OAuth (client metadata document), then codex exec called user_info and got the account's organizations. Codex cloud not tested.
