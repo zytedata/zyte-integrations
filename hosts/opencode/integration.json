@@ -1,0 +1,6 @@
+{
+  "name": "opencode",
+  "version": "0.1.0",
+  "host": "OpenCode",
+  "checked": "opencode 1.17.1 read the config and reported the server as needing authentication, 2026-11-30. Sign-in not completed. The nested mcp.servers form in the current docs was rejected by 1.17.1."
+}

@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "zyte": {
+      "url": "https://mcp.zyte.com/v1/mcp?source=cursor@0.1.0"
+    }
+  }
+}

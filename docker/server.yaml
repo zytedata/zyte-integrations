@@ -1,0 +1,22 @@
+name: zyte
+type: remote
+dynamic:
+  tools: true
+meta:
+  category: automation
+  tags:
+    - web-scraping
+    - data-extraction
+    - search
+    - remote
+about:
+  title: Zyte
+  description: Fetch, render and extract structured data from web pages, run web search, and manage Scrapy Cloud jobs through Zyte's hosted MCP server.
+  icon: https://www.google.com/s2/favicons?domain=zyte.com&sz=64
+remote:
+  transport_type: streamable-http
+  url: https://mcp.zyte.com/v1/mcp?source=docker@0.1.0
+oauth:
+  - provider: zyte
+    secret: zyte.access_token  # pragma: allowlist secret -- the name of the secret Docker stores, not a value
+    env: ZYTE_ACCESS_TOKEN

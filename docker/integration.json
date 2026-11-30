@@ -1,0 +1,6 @@
+{
+  "name": "docker",
+  "version": "0.1.0",
+  "host": "Docker MCP catalog",
+  "checked": "Draft only: not yet tested with the Docker MCP Toolkit or submitted to docker/mcp-registry."
+}

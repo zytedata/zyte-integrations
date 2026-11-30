@@ -1,0 +1,6 @@
+{
+  "name": "codex",
+  "version": "0.1.0",
+  "host": "OpenAI Codex CLI",
+  "checked": "codex-cli 0.167.0 read the config and reported the server as needing sign-in, 2026-11-30. Sign-in not completed."
+}

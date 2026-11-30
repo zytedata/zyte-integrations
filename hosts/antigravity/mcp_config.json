@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "zyte": {
+      "serverUrl": "https://mcp.zyte.com/v1/mcp?source=antigravity@0.1.0"
+    }
+  }
+}
