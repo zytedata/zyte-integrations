@@ -1,6 +1,39 @@
 # zyte-integrations
 
-> Created from **zyte-service-template** by the Zyte repo governance portal.
+Client-side integrations that connect third-party tools and agent hosts to Zyte, owned by the Integrations & Open Source squad (Jira project IOS).
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `hosts/<host>/` | Config-only integrations for agent hosts and editors (Cursor, Codex, OpenCode, Windsurf, Antigravity) |
+| `docker/` | Source of the Docker MCP catalog entry (published by PR to docker/mcp-registry) |
+| `plugins/` | Packaged agent-host plugins (planned) |
+| `examples/` | Workflow examples and reference agent templates (planned) |
+| `tools/snapshot.json` | Tool names in the hosted MCP's default toolsets, read from the gateway and tool repos |
+| `scripts/` | The merge gate and the snapshot updater |
+
+An integration is a directory with an `integration.json` (`name`, `version`, and what it was checked against) and a `README.md`.
+
+Out of scope: the MCP gateway (zytedata/mcp-gateway) and tool providers (zytedata/zyte-mcp-tools), which are server infrastructure.
+
+## Rules every integration follows
+
+1. **Self-contained.** Each directory installs and releases on its own, and nothing is shared between integrations. One CI job checks them all on every pull request; it is a required check, so it has no path filter.
+2. **Independent versions.** Each integration has its own version and its own tags, `<name>@<version>`.
+3. **Attribution.** Every hosted-MCP URL is the endpoint `mcp.zyte.com/v1/mcp` over HTTPS with exactly one query parameter, `?source=<name>@<version>`.
+4. **No pinned toolsets.** No shipped URL names a `toolsets` value, because a renamed toolset fails every install.
+5. **Fail locally.** An integration that cannot reach Zyte returns an error to its host; it never retries without bound or hides the failure.
+6. **Default tools only.** Shipped text names only tools in `tools/snapshot.json`. The snapshot lists the default-toolset tools defined on the gateway and tool repos' main branches; it cannot tell which ones production serves, because tools are promoted to production in the schema registry. Refresh it with `python3 scripts/update_tool_snapshot.py`.
+
+## Merge gate
+
+Two checks must pass before anything lands on `main`, enforced by the repo ruleset `require-checks-repo`, with no human approval and no bypass:
+
+- `integrations`: runs `scripts/check_integrations.py` (rules 1, 3, 4 and 6, and that every JSON and TOML file parses) and its self-tests in `tests/`, which prove each rule fails when broken.
+- `secrets / detect-secrets`: the central secrets scan, described below.
+
+Run both locally with `python3 -m unittest discover tests && python3 scripts/check_integrations.py`.
 
 ## Governance model
 
@@ -38,4 +71,4 @@ pre-commit run --all-files
 
 ## License
 
-See [LICENSE](LICENSE) — replace the placeholder with your chosen license.
+Apache-2.0; see [LICENSE](LICENSE).

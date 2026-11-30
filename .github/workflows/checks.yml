@@ -1,0 +1,29 @@
+# The merge gate for every integration. One job runs on every pull request and
+# push, with no path filter: it is a required check, and a required check that
+# a path filter skips leaves the pull request waiting forever.
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  integrations:
+    name: integrations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Gate self-tests
+        run: python3 -m unittest discover -v tests
+      - name: Check integrations
+        run: python3 scripts/check_integrations.py

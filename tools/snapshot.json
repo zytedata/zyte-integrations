@@ -1,0 +1,52 @@
+{
+  "sources": {
+    "zytedata/mcp-gateway": "9ad418387368a1db6515bbbd7de488d6d377fd8f",
+    "zytedata/zyte-mcp-tools": "7e8bf12074ea985c355055becf2b307f39e01ca1"
+  },
+  "default_toolsets": [
+    "account",
+    "scrapy-cloud",
+    "zyte-api"
+  ],
+  "tools": {
+    "extract_from_browser": "zyte-api",
+    "extract_from_browser_interactive": "zyte-api",
+    "extract_from_http": "zyte-api",
+    "fetch_http": "zyte-api",
+    "fetch_page": "zyte-api",
+    "fetch_page_interactive": "zyte-api",
+    "scrapy_cloud_cancel_job": "scrapy-cloud",
+    "scrapy_cloud_create_periodic_job": "scrapy-cloud",
+    "scrapy_cloud_delete_collection": "scrapy-cloud",
+    "scrapy_cloud_delete_collection_records": "scrapy-cloud",
+    "scrapy_cloud_delete_periodic_job": "scrapy-cloud",
+    "scrapy_cloud_get_collection_records": "scrapy-cloud",
+    "scrapy_cloud_get_job": "scrapy-cloud",
+    "scrapy_cloud_get_job_item_stats": "scrapy-cloud",
+    "scrapy_cloud_get_job_items": "scrapy-cloud",
+    "scrapy_cloud_get_job_log": "scrapy-cloud",
+    "scrapy_cloud_get_job_requests": "scrapy-cloud",
+    "scrapy_cloud_get_periodic_job": "scrapy-cloud",
+    "scrapy_cloud_get_project": "scrapy-cloud",
+    "scrapy_cloud_get_project_activity": "scrapy-cloud",
+    "scrapy_cloud_get_project_settings": "scrapy-cloud",
+    "scrapy_cloud_get_spider_settings": "scrapy-cloud",
+    "scrapy_cloud_list_collections": "scrapy-cloud",
+    "scrapy_cloud_list_jobs": "scrapy-cloud",
+    "scrapy_cloud_list_periodic_jobs": "scrapy-cloud",
+    "scrapy_cloud_list_projects": "scrapy-cloud",
+    "scrapy_cloud_list_spiders": "scrapy-cloud",
+    "scrapy_cloud_put_collection_record": "scrapy-cloud",
+    "scrapy_cloud_run_script": "scrapy-cloud",
+    "scrapy_cloud_run_spider": "scrapy-cloud",
+    "scrapy_cloud_update_job_tags": "scrapy-cloud",
+    "scrapy_cloud_update_periodic_job": "scrapy-cloud",
+    "scrapy_cloud_update_project_settings": "scrapy-cloud",
+    "scrapy_cloud_update_spider_settings": "scrapy-cloud",
+    "search": "zyte-api",
+    "send_http_request": "zyte-api",
+    "user_info": "account",
+    "zyte_api_domain_pricing": "zyte-api",
+    "zyte_api_usage_stats": "zyte-api"
+  }
+}
