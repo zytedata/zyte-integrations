@@ -31,9 +31,9 @@ Out of scope: the MCP gateway (zytedata/mcp-gateway) and tool providers (zytedat
 Two checks must pass before anything lands on `main`, enforced by the repo ruleset `require-checks-repo`, with no human approval and no bypass:
 
 - `integrations`: runs `scripts/check_integrations.py` (rules 1, 3, 4 and 6, and that every JSON and TOML file parses) and its self-tests in `tests/`, which prove each rule fails when broken.
-- `secrets / detect-secrets`: the central secrets scan, described below.
+- `detect-secrets`: the same scanner, version and baseline as `.pre-commit-config.yaml`, run in `checks.yml`. The central `secrets / detect-secrets` workflow described below cannot run in this repo: it calls a reusable workflow in the private zytedata/governance repo, and GitHub does not let a public repo call a private repo's workflow.
 
-Run both locally with `python3 -m unittest discover tests && python3 scripts/check_integrations.py`.
+Run the integration checks locally with `python3 -m unittest discover tests && python3 scripts/check_integrations.py`.
 
 ## Governance model
 

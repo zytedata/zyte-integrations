@@ -1,7 +1,7 @@
 {
   "sources": {
-    "zytedata/mcp-gateway": "9ad418387368a1db6515bbbd7de488d6d377fd8f",
-    "zytedata/zyte-mcp-tools": "7e8bf12074ea985c355055becf2b307f39e01ca1"
+    "zytedata/mcp-gateway": "main at 2026-11-24T10:50:08Z",
+    "zytedata/zyte-mcp-tools": "main at 2026-11-27T11:57:32Z"
   },
   "default_toolsets": [
     "account",

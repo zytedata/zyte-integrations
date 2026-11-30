@@ -27,3 +27,17 @@ jobs:
         run: python3 -m unittest discover -v tests
       - name: Check integrations
         run: python3 scripts/check_integrations.py
+
+  # Same scanner, version and baseline as .pre-commit-config.yaml. The central
+  # secrets workflow cannot run here: it lives in the private zytedata/governance
+  # repo, and a public repo cannot call a private repo's reusable workflow.
+  detect-secrets:
+    name: detect-secrets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install detect-secrets
+        run: python3 -m venv "$RUNNER_TEMP/ds" && "$RUNNER_TEMP/ds/bin/pip" install detect-secrets==1.5.0
+      - name: Scan tracked files against the baseline
+        run: git ls-files -z -- ':!.secrets.baseline' | xargs -0 "$RUNNER_TEMP/ds/bin/detect-secrets-hook" --baseline .secrets.baseline
